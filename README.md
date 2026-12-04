@@ -15,7 +15,7 @@ Features include
 - various display modes, selectable by buttons: Pushwheel values, temperature (from directly connected sensor or from [CircuitSetup](https://circuitsetup.us) [Time Circuits Display](https://tcd.out-a-ti.me)) or speed (from a [Time Circuits Display](https://tcd.out-a-ti.me))
 - [Time Travel](#time-travel) sequence, triggered by button, [Time Circuits Display](https://tcd.out-a-ti.me) or via [Home Assistant](#home-assistant--mqtt)
 - [Music player](#the-music-player): Play mp3 files located on an SD card, controlled by buttons, [Time Circuits Display](https://tcd.out-a-ti.me) or HomeAssistant
-- advanced network-accessible [Config Portal](#the-config-portal) for setup (http://vsr.local)
+- advanced network-accessible [Web Portal](#the-web-portal) for setup (http://vsr.local)
 - [wireless communication](#bttf-network-bttfn) with [Time Circuits Display](https://tcd.out-a-ti.me); used for synchronized time travels, alarm, night mode, fake power, temperature display and remote control through keypad
 - [Home Assistant](#home-assistant--mqtt) (MQTT) support
 - built-in OTA installer for firmware updates and audio files
@@ -38,17 +38,17 @@ For information on updating the firmware of your VSR, see [here](#firmware-insta
 
 >SD/SDHC/SDXC cards up to 32GB are supported. The card needs to be FAT32-formatted (not exFAT). Transcend, Sandisk Industrial and Ultra, Verbatim Premium and Samsung Pro Endurance SDHC cards usually work fine. Some SD cards might not be recognized due to off-specs initialization quirks. SDUC cards are not supported.
 
-The second step is to establish access to the VSR's configuration website ("Config Portal") in order to configure your VSR:
+The second step is to establish access to the VSR's configuration website ("Web Portal") in order to configure your VSR:
 
 - Power up the VSR and wait a few seconds.
 - Connect your computer or handheld device to the WiFi network "VSR-AP".
-- Navigate your browser to http://vsr.local or http://192.168.4.1 to enter the Config Portal.
+- Navigate your browser to http://vsr.local or http://192.168.4.1 to enter the Web Portal.
 
 ### Connecting to a WiFi network
 
 Your VSR knows two ways of WiFi operation: Either it creates its own WiFi network or it connects to a pre-existing WiFi network.
 
-As long as the VSR is unconfigured, it creates its own WiFi network named "VSR-AP". This mode of operation is called "**Access point mode**", or **"AP-mode"**. In this mode, computers/handhelds can connect to your VSR in order to access the Config Portal, but ways of communication end right here. There is no inter-prop-communication ([BTTFN](#bttf-network-bttfn)) and no [HA/MQTT](#home-assistant--mqtt).
+As long as the VSR is unconfigured, it creates its own WiFi network named "VSR-AP". This mode of operation is called "**Access point mode**", or **"AP-mode"**. In this mode, computers/handhelds can connect to your VSR in order to access the Web Portal, but ways of communication end right here. There is no inter-prop-communication ([BTTFN](#bttf-network-bttfn)) and no [HA/MQTT](#home-assistant--mqtt).
 
 ![APmode](img/apmode.png)
 
@@ -59,7 +59,7 @@ It is ok to leave it in AP-mode, predominantly if used stand-alone. To keep oper
 
 >Please do not leave computers/handhelds permanently connected to the VSR in AP-mode. These devices might think they are connected to the internet and therefore hammer your VSR with DNS and HTTP requests which might lead to disruptions.
 
->If you wish for your device to remain in AP-mode, please select a suitable WiFi channel on the Config Portal's "WiFi Configuration" page. See [here](#-wifi-channel).
+>If you wish for your device to remain in AP-mode, please select a suitable WiFi channel on the Web Portal's "WiFi Configuration" page. See [here](#-wifi-channel).
 
 > In AP-mode, the VSR can switch off WiFi to save power. See [here](#wifi-power-saving-features).
 
@@ -101,22 +101,22 @@ If you have a TCD, you can connect your VSR to the TCD's own WiFi network.
 
 This setup is meant for cars, but suitable for any place with no WiFi network. See [here](#car-setup) for details.
 
-After completing WiFi setup, your VSR is ready for use; you can also continue configuring it to your personal preferences through the Config Portal.
+After completing WiFi setup, your VSR is ready for use; you can also continue configuring it to your personal preferences through the Web Portal.
 
-## The Config Portal
+## The Web Portal
 
-The "Config Portal" is the VSR's configuration web site. 
+The "Web Portal" is the VSR's configuration web site. 
 
-| ![The Config Portal](img/cpm.png) |
+| ![The Web Portal](img/cpm.png) |
 |:--:| 
-| *The Config Portal's main page* |
+| *The Web Portal's main page* |
 
 It can be accessed as follows:
 
 #### If VSR is in AP mode
 
 - Connect your computer or handheld device to the WiFi network "VSR-AP".
-- Navigate your browser to http://vsr.local or http://192.168.4.1 to enter the Config Portal.
+- Navigate your browser to http://vsr.local or http://192.168.4.1 to enter the Web Portal.
 - (For proper operation, please disconnect your computer or handheld from VSR-AP when you are done with configuring your VSR. These devices can cause high network traffic, resulting in severe performance penalties.)
 
 #### If VSR is connected to a WiFi network
@@ -124,9 +124,9 @@ It can be accessed as follows:
 - Connect your handheld/computer to the same (WiFi) network to which your VSR is connected, and
 - navigate your browser to http://vsr.local  <details><summary>More...</summary>
 
-  >Accessing the Config Portal through this address requires the operating system of your handheld/computer to support Bonjour/mDNS: Windows 10 version TH2     (1511) [other sources say 1703] and later, Android 13 and later; MacOS and iOS since the dawn of time.
+  >Accessing the Web Portal through this address requires the operating system of your handheld/computer to support Bonjour/mDNS: Windows 10 version TH2     (1511) [other sources say 1703] and later, Android 13 and later; MacOS and iOS since the dawn of time.
 
-  >If connecting to http://vsr.local fails due to a name resolution error, you need to find out your VSR's IP address: _Hold_ all three buttons until "ADM" is displayed, release all buttons and afterwards press button ```4C```. Your VSR will display its current IP address (a. - b. - c. - d). Then, on your handheld or computer, navigate to http://a.b.c.d (a.b.c.d being the IP address as displayed on your VSR) in order to enter the Config Portal.</details>
+  >If connecting to http://vsr.local fails due to a name resolution error, you need to find out your VSR's IP address: _Hold_ all three buttons until "ADM" is displayed, release all buttons and afterwards press button ```4C```. Your VSR will display its current IP address (a. - b. - c. - d). Then, on your handheld or computer, navigate to http://a.b.c.d (a.b.c.d being the IP address as displayed on your VSR) in order to enter the Web Portal.</details>
 
 In the main menu, click on "Settings" to configure your VSR. 
 
@@ -134,11 +134,11 @@ In the main menu, click on "Settings" to configure your VSR.
 |:--:| 
 | *Click for full screenshot* |
 
-A full reference of the Config Portal is [here](#appendix-a-the-config-portal).
+A full reference of the Web Portal is [here](#appendix-a-the-web-portal).
 
 ## Basic Operation
 
-By default, the display shows the value selected by the pushwheels, with slight fluctuations (which can be disabled in the Config Portal). Changing the pushwheels results in the display adapting to the new value, which is done smoothly (which also can be disabled in the Config Portal).
+By default, the display shows the value selected by the pushwheels, with slight fluctuations (which can be disabled in the Web Portal). Changing the pushwheels results in the display adapting to the new value, which is done smoothly (which also can be disabled in the Web Portal).
 
 >Buttons can be _pressed_, which means a brief press-and-release, or _held_, meaning pressing and holding the button for 2 seconds.
 
@@ -322,9 +322,9 @@ Those files are not provided here. You can use any mp3, with a bitrate of 128kpb
 
 ### Installing Custom & Replacement Audio Files
 
-Replacements and custom sounds can either be uploaded through the Config Portal or copied to the SD card’s root folder using a computer.
+Replacements and custom sounds can either be uploaded through the Web Portal or copied to the SD card’s root folder using a computer.
 
-Uploading through the Config Portal works like this: On the main menu, click "Update & Upload". Afterwards choose one or more mp3 files to upload using the _bottom_ file selector, and click "UPLOAD". The firmware will store the uploaded mp3 files on the SD card.
+Uploading through the Web Portal works like this: On the main menu, click "Update & Upload". Afterwards choose one or more mp3 files to upload using the _bottom_ file selector, and click "UPLOAD". The firmware will store the uploaded mp3 files on the SD card.
 
 To delete a file from the SD card, upload a file whose name is prefixed with "delete-". For example: To delete "key3.mp3" from the SD card, upload a file named "delete-key3.mp3"; the file's contents does not matter, so it's easiest to use a newly created empty file. The firmware detects the "delete-" part and, instead of storing the uploaded file, it throws it away and deletes "key3.mp3" from the SD card.
 
@@ -341,7 +341,7 @@ The firmware contains a simple music player to play mp3 files located on the SD 
 > [!NOTE]
 > The maximum mp3 bitrate is __128kpbs__. The free [Adapter&#10548;](https://macroplant.com/adapter/audio-converter) tool can re-encode your mp3 files in batches.
 
-To be recognized, your mp3 files need to be organized in music folders named *music0* through *music9*. The folder number is 0 by default, i.e. the player starts searching for music in folder *music0*. The folder number can be changed in the Config Portal or through the TCD keypad (```805x```) or HA/MQTT (```MP_FOLDER_x```).
+To be recognized, your mp3 files need to be organized in music folders named *music0* through *music9*. The folder number is 0 by default, i.e. the player starts searching for music in folder *music0*. The folder number can be changed in the Web Portal or through the TCD keypad (```805x```) or HA/MQTT (```MP_FOLDER_x```).
 
 The names of the audio files must only consist of three-digit numbers, starting at 000.mp3, in consecutive order. No numbers should be left out. Each folder can hold up to 1000 files (000.mp3-999.mp3). 
 
@@ -382,7 +382,7 @@ BTTFN requires the props all to be connected to the same network, such as, for e
 
 </details>
 
-To connect your VSR to the TCD, just enter the TCD's hostname - usually "timecircuits" - in the **_Hostname of TCD_** field in the VSR's Config Portal. On the TCD, no special configuration is required. 
+To connect your VSR to the TCD, just enter the TCD's hostname - usually "timecircuits" - in the **_Hostname of TCD_** field in the VSR's Web Portal. On the TCD, no special configuration is required. 
   
 Afterwards, the VSR and the TCD can communicate wirelessly and 
 - play time travel sequences in sync,
@@ -532,7 +532,7 @@ For a connection by wire, connect GND and GPIO on the VSR's "Time Travel" connec
 
 _Do not connect 3V3 to the TCD!_
 
-Next, head to the Config Portal and set the option **_TCD connected by wire_**. On the TCD, the option [TT-OUT] _"signals Time Travel"_ must be checked.
+Next, head to the Web Portal and set the option **_TCD connected by wire_**. On the TCD, the option [TT-OUT] _"signals Time Travel"_ must be checked.
 
 <details>
 <summary>More...</summary>
@@ -584,7 +584,7 @@ MQTT requires a "broker" such as [mosquitto](https://mosquitto.org/), [Cassandan
 
 ![STAmode-mqtt](img/stamode-mqtt.png)
 
-The broker's address needs to be configured in the Config Portal. It can be specified by either domain or IP (IP preferred). The default port is 1883. If a different port is to be used, append a ":" followed by the port number to the domain/IP, such as "192.168.1.5:1884".  
+The broker's address needs to be configured in the Web Portal. It can be specified by either domain or IP (IP preferred). The default port is 1883. If a different port is to be used, append a ":" followed by the port number to the domain/IP, such as "192.168.1.5:1884".  
 
 If your broker supports protocol version 3.1.1, stick with 3.1.1. Version 5.0 has no advantages, but more overhead.
 
@@ -608,21 +608,21 @@ This configuration can easily be achieved by putting both the TCD and the VSR in
 #### VSR
 
 One-time configuration steps:
-- Enter the Config Portal on the VSR, click on *Settings* and check that the hostname of the TCD (usually "timecircuits") is present in the  **_Hostname of TCD_** under *Wireless communication (BTTF-Network)* settings.
+- Enter the Web Portal on the VSR, click on *Settings* and check that the hostname of the TCD (usually "timecircuits") is present in the  **_Hostname of TCD_** under *Wireless communication (BTTF-Network)* settings.
 - Furthermore, on the *WiFi Configuration* page, check that the TCD's WiFi network name (SSID; usually "TCD-AP") and password (if the TCD is configured with a password) are present under *Car mode settings*.
 
 If everything is in place, you can enable Car mode on the VSR by holding button ```9``` in Admin button mode for 2 seconds. The VSR will reboot and attempt to connect to the TCD's AP.
 
 You can switch between your "normal" (home, iPhone, ..) WiFi connection and Car mode by holding button ```9``` in Admin button mode.
 
-To access the VSR's Config Portal in Car mode, connect your handheld or computer to the TCD's WiFi network ("TCD-AP"), and direct your browser to http://vsr.local.
+To access the VSR's Web Portal in Car mode, connect your handheld or computer to the TCD's WiFi network ("TCD-AP"), and direct your browser to http://vsr.local.
 
   ><details><summary>If that fails...</summary>
   >If connecting to http://vsr.local fails due to a name resolution error, briefly press ```4C``` in Admin button mode, or go to the TCD's keypad menu, navigate to "BTTFN CLIENTS", and look for the VSR's IP address there; then direct your browser to the IP by using the URL http://a.b.c.d (a-d being the IP address displayed on the VSR's or the TCD' display).</details>
 
 ## WiFi Power Saving Features
 
-The Config Portal offers an option for WiFi power saving for AP-mode (ie when the device acts as an access point). This option configures a timer after whose expiration WiFi is switched off; the device is no longer transmitting or receiving data over WiFi.
+The Web Portal offers an option for WiFi power saving for AP-mode (ie when the device acts as an access point). This option configures a timer after whose expiration WiFi is switched off; the device is no longer transmitting or receiving data over WiFi.
 
 The timer can be set to 0 (which disables it; WiFi is never switched off; this is the default) or 10-99 minutes. 
 
@@ -644,7 +644,7 @@ First, download main firmware and sound-pack. Both files are in every [Release p
 ### Main firmware
 
 To update the main firmware of your VSR, 
-- enter the [Config Portal](#the-config-portal),
+- enter the [Web Portal](#the-web-portal),
 - click on "Update & Upload",
 - select the downloaded main firmware file in the _top_ file selector, and
 - click on *Update*. 
@@ -656,12 +656,12 @@ If you are using a fresh ESP32, please go <a href="https://install.out-a-ti.me">
   
 ### Sound-pack installation
 
-After updating the main firmware, there will be a notification on the Config Portal (and the VSR will briefly display "INS"-"SND"-"PCK" at startup) when/if the sound-pack also needs to be updated. 
+After updating the main firmware, there will be a notification on the Web Portal (and the VSR will briefly display "INS"-"SND"-"PCK" at startup) when/if the sound-pack also needs to be updated. 
 
 _Installing the sound-pack requires an [SD card](#initial-configuration)._
 
 To update the sound-pack of your VSR, 
-- enter the [Config Portal](#the-config-portal),
+- enter the [Web Portal](#the-web-portal),
 - click on "Update & Upload",
 - select the VSRA-VRxx.bin file in the _top_ file selector, and
 - click on *Upload*.
@@ -692,7 +692,7 @@ Since any configured WiFi connection is deleted as well, the VSR will reboot in 
 
 ---
 
-## Appendix A: The Config Portal
+## Appendix A: The Web Portal
 
 ### Main page
 
@@ -744,7 +744,7 @@ Number of times the firmware tries to reconnect to a WiFi network, before fallin
 
 ##### &#9193; Hostname
 
-The device's hostname in the WiFi network. Defaults to 'vsr'. This also is the domain name at which the Config Portal is accessible from a browser in the same local network. The URL of the Config Portal then is http://<i>hostname</i>.local (the default is http://vsr.local).
+The device's hostname in the WiFi network. Defaults to 'vsr'. This also is the domain name at which the Web Portal is accessible from a browser in the same local network. The URL of the Web Portal then is http://<i>hostname</i>.local (the default is http://vsr.local).
 
 If you have more than one VSR in your local network, please give them unique hostnames.
 
@@ -916,9 +916,9 @@ _Please leave this option checked. It is safe to have this option checked even w
 If this is checked, some settings are stored on the SD card. This helps to minimize write operations to the internal flash memory and to prolong the lifetime of your VSR. Apart from Flash Wear, there is another reason for using an SD card for settings: The VSR needs to save data from time to time. Writing data to internal flash memory can cause delays of up to 1.5 seconds, which interrupt sound playback and have other undesired effects.
 
 If you want copy settings from one SD card to another, do as follows:
-- With the old SD card still in the slot, enter the Config Portal, turn off _Save secondary settings on SD_, and click "SAVE".
+- With the old SD card still in the slot, enter the Web Portal, turn off _Save secondary settings on SD_, and click "SAVE".
 - After the VSR has rebooted, power it down, and swap the SD card for your new one.
-- Power-up the VSR, enter the Config Portal, re-enable _Save secondary settings on SD_, and click "SAVE".
+- Power-up the VSR, enter the Web Portal, re-enable _Save secondary settings on SD_, and click "SAVE".
 
 ##### &#9193; Show update notifications on power-up
 
