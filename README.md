@@ -15,7 +15,7 @@ Features include
 - various display modes, selectable by buttons: Pushwheel values, temperature (from directly connected sensor or from [CircuitSetup](https://circuitsetup.us) [Time Circuits Display](https://tcd.out-a-ti.me)) or speed (from a [Time Circuits Display](https://tcd.out-a-ti.me))
 - [Time Travel](#time-travel) sequence, triggered by button, [Time Circuits Display](https://tcd.out-a-ti.me) or via [Home Assistant](#home-assistant--mqtt)
 - [Music player](#the-music-player): Play mp3 files located on an SD card, controlled by buttons, [Time Circuits Display](https://tcd.out-a-ti.me) or HomeAssistant
-- advanced network-accessible [Web Portal](#the-web-portal) for setup (http://vsr.local)
+- advanced network-accessible [Web Portal](#the-web-portal) for <!--remote control and-->setup (http://vsr.local)
 - [wireless communication](#bttf-network-bttfn) with [Time Circuits Display](https://tcd.out-a-ti.me); used for synchronized time travels, alarm, night mode, fake power, temperature display and remote control through keypad
 - [Home Assistant](#home-assistant--mqtt) (MQTT) support
 - built-in OTA installer for firmware updates and audio files
@@ -105,7 +105,7 @@ After completing WiFi setup, your VSR is ready for use; you can also continue co
 
 ## The Web Portal
 
-The "Web Portal" is the VSR's configuration web site. 
+The "Web Portal" is the VSR's configuration web site. <!-- It features a Dash Board for remote control and provides pages to configure your VSR. -->
 
 | ![The Web Portal](img/cpm.png) |
 |:--:| 
@@ -356,6 +356,18 @@ By default, the tracks are played in order, starting at 000.mp3, followed by 001
 See [here](#music-player-mode) and [here](#tcd-remote-command-reference) for a list of controls of the music player.
 
 While the music player is playing music, other sound effects are disabled/muted. Initiating a time travel stops the music player. The TCD-triggered alarm will, if so configured, sound and stop the music player.
+
+<!--
+## The Dash Board
+
+The Dash Board is a page on the Web Portal that allows controlling many of the VSRs features, such as triggering a Time Travel, selecting the display mode, controlling the music player, and more. 
+
+...Pic...
+
+Remarks:
+- A red "X" after clicking a button means a feature is unavailable at the time or the action failed.
+- If you see a padlock and a "reload" symbol, the Dash Board is locked and you need to reload the page in order to unlock it. 
+-->
 
 ## Connecting a Time Circuits Display
 
@@ -632,6 +644,19 @@ After WiFi has been switched off due to timer expiration, it can be re-enabled b
 
 ## Firmware Installation / Firmware Update
 
+<!--The firmware update process consists of uploading a file through the Web Portal. The following instructions apply if your VSR is running 2.00. If your current firmware version is below 2.00, please see [here]() on update instructions.
+
+First, download the firmware file. It is contained in every [Release package](https://github.com/realA10001986/VSR/releases/latest) as an "Asset" and named "**vsr-Vx.xxx-XXXX.bin**".
+
+> [!TIP]
+> If you want to update several props at a time, you can download all current firmwares from one place: https://all.out-a-ti.me
+
+To update the firmware of your VSR
+- enter the [Web Portal](#the-web-portal),
+- click on "Update & Upload",
+- select the downloaded firmware file in the _top_ file selector, and
+- click on *Update*.
+-->
 The firmware consists of two parts: The main firmware, and a sound-pack.
 
 First, download main firmware and sound-pack. Both files are in every [Release package](https://github.com/realA10001986/VSR/releases/latest), and named
@@ -697,6 +722,11 @@ Since any configured WiFi connection is deleted as well, the VSR will reboot in 
 ### Main page
 
 ##### &#9193; WiFi Configuration
+<!--
+##### &#9193; Dash Board
+
+This enters the [Dash Board](#the-dash-board).
+-->
 
 This leads to the [WiFi configuration page](#wifi-configuration)
 
@@ -963,6 +993,36 @@ The data published on the backchannel is a JSON object, containing the following
 Example: ```{"S":"I","C":"1","V":"20","F":"0","L":"67","SH":"0"}```
 
 The backchannel is used/required by the A10001986 [Lou's Cafe Jukebox](https://jb.out-a-ti.me).
+
+<!--
+## Appendix B: Firmware Updates for Old Versions
+
+Prior to version 2.00, the firmware consisted of two parts: The main firmware and a sound-pack.
+
+In order to update a VSR with a firmware version below 2.00, these two files are provided in the install/split/ folder and named
+- "**vsr-FW-Vx.xxx-XXXX.bin**" and
+- "**VSRA-VRxx.bin**".
+
+### Main firmware
+
+To update the main firmware of your VSR 
+- enter the [Web Portal](#the-web-portal),
+- click on "Update & Upload",
+- select the downloaded main firmware file in the _top_ file selector, and
+- click on *Update*. 
+
+### Sound-pack
+
+After updating the main firmware, the sound-pack needs to be uploaded.
+
+_Installing/updating the sound-pack requires an [SD card](#initial-configuration)._
+
+To update the sound-pack of your VSR  
+- enter the [Web Portal](#the-web-portal),
+- click on "Update & Upload",
+- select the VSRA-VRxx.bin file in the _top_ file selector, and
+- click on *Update*. 
+-->
 
 ## Appendix B: Display messages
 
