@@ -669,7 +669,7 @@ To update the firmware of your VSR
 The firmware consists of two parts: The main firmware, and a sound-pack.
 
 First, download main firmware and sound-pack. Both files are in every [Release package](https://github.com/realA10001986/VSR/releases/latest), and named
-- "**vsr-A10001986-Vx.xx.bin**", and
+- "**vsr-Vx.xx.bin**", and
 - "**VSRA-VRxx.bin**".
 
 > [!TIP]
@@ -685,7 +685,7 @@ To update the main firmware of your VSR,
 
 <details>
 <summary>Installing on a fresh ESP32...</summary>
-If you are using a fresh ESP32, please go <a href="https://install.out-a-ti.me">here</a> and follow the instructions, or - if you are a nerd and want to deal with source code, compilers'n'stuff - see <a href="https://github.com/realA10001986/VSR/blob/master/vsr-A10001986/vsr-A10001986.ino">vsr-A10001986.ino</a> for detailed build and upload information.
+If you are using a fresh ESP32, please go <a href="https://install.out-a-ti.me">here</a> and follow the instructions, or - if you are a nerd and want to deal with source code, compilers'n'stuff - see <a href="https://github.com/realA10001986/VSR/blob/master/vsr/vsr.ino">vsr.ino</a> for detailed build and upload information.
 </details>
   
 ### Sound-pack installation
