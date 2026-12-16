@@ -5,7 +5,7 @@ ___
 
 
 This folder holds all files necessary for immediate installation on your VSR. Here you'll find
-- a binary of the current firmware, ready for upload to the device ("vsr-A10001986-Vx.xx.bin");
+- a binary of the current firmware, ready for upload to the device ("vsr-Vx.xx.bin");
 - the latest matching sound-pack ("VSRA-VRxx.bin")
 
 For installation instructions, see [here](../README.md#firmware-installation--firmware-update).
