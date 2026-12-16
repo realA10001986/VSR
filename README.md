@@ -24,7 +24,7 @@ For information on updating the firmware of your VSR, see [here](#firmware-insta
 
 <!--
 #### What's new in version 2.01?
-- A new feature of the Web Portal named "[Dash Board]()" for remote controlling the VSR is introduced.
+- A new feature of the Web Portal named "[Dash Board](#the-dash-board)" for remote controlling the VSR is introduced.
 - Support for TCD "Dialogs" was added.
 - The startup animation is now optional.
 - More robost WiFi connect process when all props are powered on at the same time and in case of DHCP timeouts.
