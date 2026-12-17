@@ -509,6 +509,12 @@ Afterwards, the VSR and the TCD can communicate wirelessly and
      <td align="left">Display current IP address</td>
      <td align="left"><code>8090</code></td>
     </tr>
+  <!--
+   <tr>
+     <td align="left">Select volume for <a href="dialogs">Dialogs</a></td>
+     <td align="left"><code>8800</code> - <code>8820</code></td>
+    </tr>
+  -->
      <tr>
      <td align="left">Disable <a href="#car-setup">Car mode</a><sup>1</sup></td>
      <td align="left"><code>8990</code></td>
