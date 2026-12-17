@@ -672,30 +672,6 @@ To update the firmware of your VSR
 <summary>Installing on a fresh ESP32...</summary>
 If you are using a fresh ESP32, please go <a href="https://install.out-a-ti.me">here</a> and follow the instructions, or - if you are a nerd and want to deal with source code, compilers'n'stuff - see <a href="https://github.com/realA10001986/VSR/blob/master/vsr/vsr.ino">vsr.ino</a> for detailed build and upload information.
 </details>
-  
-### Sound-pack installation
-
-After updating the main firmware, there will be a notification on the Web Portal (and the VSR will briefly display "INS"-"SND"-"PCK" at startup) when/if the sound-pack also needs to be updated. 
-
-_Installing the sound-pack requires an [SD card](#initial-configuration)._
-
-To update the sound-pack of your VSR, 
-- enter the [Web Portal](#the-web-portal),
-- click on "Update & Upload",
-- select the VSRA-VRxx.bin file in the _top_ file selector, and
-- click on *Update*.
-
-<details>
-<summary>Alternative way</summary>
-<br>
-Alternatively, you can install the sound-pack the following way:
-<ul>
-<li>Using a computer, copy "VSRA-VRxx.bin" to a FAT32 formatted SD card and rename it to "VSRA.bin",</li>
-<li>power down the VSR,</li>
-<li>insert this SD card into the slot and</li>
-<li>power up the VSR; the sound-pack will be installed automatically.</li>
-</ul>
-</details>
 
 ## Factory Reset
 
