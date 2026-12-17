@@ -653,7 +653,9 @@ After WiFi has been switched off due to timer expiration, it can be re-enabled b
 
 ## Firmware Installation / Firmware Update
 
-The firmware update process consists of uploading a file through the Web Portal. The following instructions apply if your VSR is running firmware version 2.00 or laster. If your current firmware version is below 2.00, please see [here]() on update instructions.
+The following instructions only apply if your VSR is running firmware version 2.00 or laster. If your current firmware version is below 2.00, please see [here](#appendix-b-firmware-updates-for-old-versions). To find out your current firmware version, look at the bottom of the Web Portal's main menu.
+
+The firmware update process consists of uploading a file through the Web Portal. 
 
 First, download the firmware file. It is contained in every [Release package](https://github.com/realA10001986/VSR/releases/latest) as an "Asset" and named "**vsr-Vx.xxx-XXXX.bin**".
 
