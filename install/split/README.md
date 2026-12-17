@@ -4,5 +4,5 @@ The files in this folder are only for updating devices running a firmware versio
 - the current main firmware ("vsr-FW-Vx.xx.bin");
 - the matching sound-pack ("VSRA-VRxx.bin").
 
-For installation instructions, see [here](../README.md#firmware-installation--firmware-update).
+For installation instructions, see [here](../../README.md#firmware-installation--firmware-update).
 
