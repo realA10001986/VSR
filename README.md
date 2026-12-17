@@ -653,7 +653,7 @@ After WiFi has been switched off due to timer expiration, it can be re-enabled b
 
 ## Firmware Installation / Firmware Update
 
-<!--The firmware update process consists of uploading a file through the Web Portal. The following instructions apply if your VSR is running 2.00. If your current firmware version is below 2.00, please see [here]() on update instructions.
+The firmware update process consists of uploading a file through the Web Portal. The following instructions apply if your VSR is running firmware version 2.00 or laster. If your current firmware version is below 2.00, please see [here]() on update instructions.
 
 First, download the firmware file. It is contained in every [Release package](https://github.com/realA10001986/VSR/releases/latest) as an "Asset" and named "**vsr-Vx.xxx-XXXX.bin**".
 
@@ -665,23 +665,6 @@ To update the firmware of your VSR
 - click on "Update & Upload",
 - select the downloaded firmware file in the _top_ file selector, and
 - click on *Update*.
--->
-The firmware consists of two parts: The main firmware, and a sound-pack.
-
-First, download main firmware and sound-pack. Both files are in every [Release package](https://github.com/realA10001986/VSR/releases/latest), and named
-- "**vsr-Vx.xx.bin**", and
-- "**VSRA-VRxx.bin**".
-
-> [!TIP]
-> &#127381; If you want to update several props at a time, you can download all current firmwares from one place: https://all.out-a-ti.me
-
-### Main firmware
-
-To update the main firmware of your VSR, 
-- enter the [Web Portal](#the-web-portal),
-- click on "Update & Upload",
-- select the downloaded main firmware file in the _top_ file selector, and
-- click on *Update*. 
 
 <details>
 <summary>Installing on a fresh ESP32...</summary>
@@ -1003,13 +986,12 @@ Example: ```{"S":"I","C":"1","V":"20","F":"0","L":"67","SH":"0"}```
 
 The backchannel is used/required by the A10001986 [Lou's Cafe Jukebox](https://jb.out-a-ti.me).
 
-<!--
 ## Appendix B: Firmware Updates for Old Versions
 
-Prior to version 2.00, the firmware consisted of two parts: The main firmware and a sound-pack.
+Up until version 2.00, firmwares were released in two parts: The main firmware and the sound-pack.
 
-In order to update a VSR with a firmware version below 2.00, these two files are provided in the install/split/ folder and named
-- "**vsr-FW-Vx.xxx-XXXX.bin**" and
+To update a VSR running a firmware version below 2.00, use the files contained in the install/split/ folder:
+- "**vsr-FW-Vx.xxx.bin**" and
 - "**VSRA-VRxx.bin**".
 
 ### Main firmware
@@ -1031,9 +1013,8 @@ To update the sound-pack of your VSR
 - click on "Update & Upload",
 - select the VSRA-VRxx.bin file in the _top_ file selector, and
 - click on *Update*. 
--->
 
-## Appendix B: Display messages
+## Appendix C: Display messages
 
 - "LGT": Button mode "Lights"
 - "OPR": Button mode "Operation"
