@@ -658,7 +658,7 @@ After WiFi has been switched off due to timer expiration, it can be re-enabled b
 
 The firmware update process consists of uploading a file through the Web Portal. 
 
-First, download the firmware file. It is contained in every [Release package](https://github.com/realA10001986/VSR/releases/latest) as an "Asset" and named "**vsr-Vx.xxx.bin**".
+First, download the firmware file. It is contained in every [Release package](https://github.com/realA10001986/VSR/releases/latest) as an "Asset" and named "**vsr-Vx.xx.bin**".
 
 > [!TIP]
 > If you want to update several props at a time, you can download all current firmwares from one place: https://all.out-a-ti.me
@@ -970,7 +970,7 @@ The backchannel is used/required by the A10001986 [Lou's Cafe Jukebox](https://j
 Up until version 2.00, firmwares were released in two parts: The main firmware and the sound-pack.
 
 To update a VSR running a firmware version below 2.00, use the files contained in the install/split/ folder:
-- "**vsr-FW-Vx.xxx.bin**" and
+- "**vsr-FW-Vx.xx.bin**" and
 - "**VSRA-VRxx.bin**".
 
 ### Main firmware
