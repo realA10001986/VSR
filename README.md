@@ -1003,7 +1003,7 @@ To update the sound-pack of your VSR
 - "OPR": Button mode "Operation"
 - "MUS": Button mode "Musicplayer"
 - "ADM": Button mode "Admin"
-- "INS" -> "SND" -> "PCK": Please install/update the [sound pack](#sound-pack-installation)
+- "INS" -> "SND" -> "PCK": Please install/update the [sound pack](#sound-pack)
 - "ERR": Error while installing the sound-pack. Please try again.
 - "IP": IP address is going to be shown.
 - "RST": WiFi password cleared; static IP permanently deleted
