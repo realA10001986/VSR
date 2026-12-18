@@ -53,6 +53,14 @@ The second step is to establish access to the VSR's configuration website ("Web 
 - Connect your computer or handheld device to the WiFi network "VSR-AP".
 - Navigate your browser to http://vsr.local or http://192.168.4.1 to enter the Web Portal.
 
+<!--
+#### Firmware Update
+
+If your factory-fresh VSR came without an SD card, the next step is to update the VSR's firmware. This step is required because the firmware contains audio data that does not fit entirely into the VSR's built-in flash memory and needs to be installed on the SD card.
+
+The firmware update process is straight forward and only consists of uploading a file through the Web Portal. Please see [here](#firmware-installation--firmware-update) for instructions.
+-->
+
 ### Connecting to a WiFi network
 
 Your VSR knows two ways of WiFi operation: Either it creates its own WiFi network or it connects to a pre-existing WiFi network.
