@@ -149,8 +149,6 @@ A full reference of the Web Portal is [here](#appendix-a-the-web-portal).
 
 By default, the display shows the value selected by the pushwheels, with slight fluctuations (which can be disabled in the Web Portal). Changing the pushwheels results in the display adapting to the new value, which is done smoothly (which also can be disabled in the Web Portal).
 
->Buttons can be _pressed_, which means a brief press-and-release, or _held_, meaning pressing and holding the button for 2 seconds.
-
 ### Display modes
 
 The three-digit display can be used for the pushwheel number, temperature or speed.
