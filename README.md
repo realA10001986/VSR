@@ -240,7 +240,7 @@ In this mode, the buttons light up when briefly pressed, and stay lit after _hol
 
 ## Time Travel
 
-To trigger a "time travel" stand-alone, select the _Operation_ [button mode](#button-modes), and press button ```9```.
+To trigger a "time travel", select the _Operation_ [button mode](#button-modes), and press button ```9```.
 
 You can also connect a dedicated time travel button to your VSR; the button must connect "TT" to "3.3V" on the 4-pin connector on the Control Board. Pressing this button briefly will trigger a time travel.
 
@@ -411,7 +411,7 @@ Afterwards, the VSR and the TCD can communicate wirelessly and
 - the VSR can be remote controlled through the TCD's keypad (command codes ```8xxx```),
 - the VSR queries the TCD for temperature and speed for display,
 - the VSR queries the TCD for fake power and night mode, in order to react accordingly if so configured,
-- the VSR's Time Travel button can trigger a synchronized Time Travel on all BTTFN-connected devices, just like if that Time Travel was triggered through the TCD.
+- the VSR's Time Travel button triggers a synchronized Time Travel on all BTTFN-connected devices, just like if that Time Travel was triggered through the TCD.
 
 ### TCD remote command reference
 
