@@ -24,7 +24,7 @@ For information on updating the firmware of your VSR, see [here](#firmware-insta
 
 #### What's new in version 2.01?
 
-Version 2.01 will be released in the first week of January 2027.
+Version 2.01 will be released in the first week of January 2027. Installing 2.00 in the meantime is recommended to simplify the update process to 2.01.
 <!--
 - A new feature of the Web Portal named "[Dash Board](#the-dash-board)" for remote controlling the VSR is introduced.
 - Support for TCD "Dialogs" was added.
