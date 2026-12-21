@@ -1020,7 +1020,7 @@ To update the sound-pack of your VSR
 - "HI": Temperature above 999 degrees.
 - "SHU": Shuffle mode enabled
 - "ORD": Shuffle mode disabled
-- "RST": Displayed in process of clearing [WiFi-AP password](#-password)/deleting static IP permanently
+- "RST": Displayed in process of clearing [WiFi-AP password](#-password)/deleting [static IP](#home-setup-with-a-pre-existing-local-wifi-network)
 - "FAC": Displayed in process of [restoring factory defaults](#factory-reset)
 
 ---
