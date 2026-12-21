@@ -1015,13 +1015,13 @@ To update the sound-pack of your VSR
 - "ADM": Button mode "Admin"
 - "INS" -> "SND" -> "PCK": Please install/update the [sound pack](#sound-pack)
 - "ERR": Error while installing the sound-pack. Please try again.
-- "IP": IP address is going to be shown.
-- "RST": WiFi password cleared; static IP permanently deleted
 - "UPD": Firmware update available. Shown briefly at power-up.
 - "LOW": Temperature below -99 degrees.
 - "HI": Temperature above 999 degrees.
 - "SHU": Shuffle mode enabled
 - "ORD": Shuffle mode disabled
+- "RST": Displayed in process of clearing [WiFi-AP password](#--password)/deleting static IP permanently
+- "FAC": Displayed in process of [restoring factory defaults](#factory-reset)
 
 ---
 _Text & images: (C) Thomas Winischhofer ("A10001986"). See LICENSE._ Source: https://vsr.out-a-ti.me  
