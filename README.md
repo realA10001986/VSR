@@ -852,10 +852,6 @@ If other props are connected, they might bring their own time travel sound effec
 
 This option only covers sounds played during time travel, not other sound effects.
 
-##### &#9193; Play TCD-alarm sounds
-
-If a TCD is connected via BTTFN or MQTT, the VSR visually signals when the TCD's alarm sounds. If you want the VSR to play an alarm sound, check this option.
-
 ##### &#9193; Brightness level
 
 This selects the brightness level for the LED display.
@@ -909,9 +905,9 @@ If this option is checked, and your TCD is equipped with a fake power switch, th
 
 If this option is checked, and your TCD goes into night mode, the VSR will disable or dim the display and the button lights, and reduce its audio volume.
 
-##### &#9193; TT buttons trigger BTTFN-wide Time Travel
+##### &#9193; Play sound on TCD alarm
 
-<!-- remove-->If the VSR is connected to a TCD through BTTFN, this option allows to trigger a synchronized time travel on all BTTFN-connected devices when pressing ```9``` in _Operation_ [button mode](#button-modes) or pressing the Time Travel button, just as if the time travel was triggered by the TCD. If this option is unchecked, these actions only trigger a time travel sequence on the VSR.
+If a TCD is connected via BTTFN or MQTT, the VSR visually signals when the TCD's alarm sounds. If you want the VSR to play an alarm sound, check this option.
 
 ##### &#9193; Ignore network-wide TTs
 
