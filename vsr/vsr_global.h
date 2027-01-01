@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Voltage Systems Regulator
- * (C) 2024-2026 Thomas Winischhofer (A10001986)
+ * (C) 2024-2027 Thomas Winischhofer (A10001986)
  * https://github.com/realA10001986/VSR
  * https://vsr.out-a-ti.me
  * This code was written without the use of artificial intelligence.
@@ -16,8 +16,8 @@
  ***                          Version Strings                          ***
  *************************************************************************/
 
-#define VSR_VERSION "V2.00"                 // Do NOT change format.
-#define VSR_VERSION_EXTRA "OCT192026"
+#define VSR_VERSION "V2.01"                 // Do NOT change format.
+#define VSR_VERSION_EXTRA "JAN012027"
 
 /*************************************************************************
  ***             Configuration for hardware/peripherals                ***
@@ -66,6 +66,8 @@
 #ifdef ESP_ARDUINO_VERSION_MAJOR
     #if ESP_ARDUINO_VERSION < ESP_ARDUINO_VERSION_VAL(2,0,8)
     #error "ESP-arduino >= 2.0.8 required"
+    #elif ESP_ARDUINO_VERSION >= ESP_ARDUINO_VERSION_VAL(3,0,0)
+    #error "ESP-arduino 2.x required"
     #endif
 #endif
 #endif

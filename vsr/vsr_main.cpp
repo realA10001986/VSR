@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Voltage Systems Regulator
- * (C) 2024-2026 Thomas Winischhofer (A10001986)
+ * (C) 2024-2027 Thomas Winischhofer (A10001986)
  * https://github.com/realA10001986/VSR
  * https://vsr.out-a-ti.me
  * This code was written without the use of artificial intelligence.
@@ -11,46 +11,42 @@
  * -------------------------------------------------------------------
  * License: Modified MIT NON-AI
  * 
- * Permission is hereby granted, free of charge, to any person 
- * obtaining a copy of this software and associated documentation 
- * files (the "Software"), to deal in the Software without restriction, 
- * including without limitation the rights to use, copy, modify, 
- * merge, publish, distribute, sublicense, and/or sell copies of the 
- * Software, and to permit persons to whom the Software is furnished to 
- * do so, subject to the following conditions:
+ * Permission is hereby granted, free of charge, to any person or entity
+ * obtaining copy of this software and associated documentation files 
+ * (the "Software"), to deal in the Software without restriction, including 
+ * without limitation the rights to use, copy, modify, merge, publish, 
+ * distribute, sublicense, and/or sell copies of the Software, and to 
+ * permit persons to whom the Software is furnished to do so, subject to 
+ * the following conditions:
  *
- * The above copyright notice and this permission notice shall be 
- * included in all copies or substantial portions of the Software.
+ * 1. The above copyright notice and this permission notice in its entirety 
+ *    shall be included in all copies or substantial portions of the Software.
+ *
+ * 2. Links inside the Software pointing to the original source must not be
+ *    changed or removed.
+ *
+ * 3. The Software and any modifications made to it may not be used for the
+ *    purpose of training or improving machine learning algorithms, including
+ *    but not limited to artificial intelligence, natural language processing, 
+ *    or data mining. This condition applies to any derivatives, modifications, 
+ *    or updates based on the Software code. Any usage of the Software in an 
+ *    AI-training dataset is considered a breach of this License.
+ *
+ * 4. The Software may not be included in any dataset used for training or
+ *    improving machine learning algorithms, including but not limited to 
+ *    artificial intelligence, natural language processing, or data mining.
+ *
+ * 5. Any person or organization found to be in violation of these restrictions
+ *    will be subject to legal action and may be held liable for any damages
+ *    resulting from such use.
  * 
- * Links inside the Software pointing to the original source must not 
- * be changed or removed.
- *
- * In addition, the following restrictions apply:
- * 
- * 1. The Software and any modifications made to it may not be used 
- * for the purpose of training or improving machine learning algorithms, 
- * including but not limited to artificial intelligence, natural 
- * language processing, or data mining. This condition applies to any 
- * derivatives, modifications, or updates based on the Software code. 
- * Any usage of the Software in an AI-training dataset is considered a 
- * breach of this License.
- *
- * 2. The Software may not be included in any dataset used for 
- * training or improving machine learning algorithms, including but 
- * not limited to artificial intelligence, natural language processing, 
- * or data mining.
- *
- * 3. Any person or organization found to be in violation of these 
- * restrictions will be subject to legal action and may be held liable 
- * for any damages resulting from such use.
- *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, 
- * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF 
- * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. 
- * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY 
- * CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, 
- * TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE 
- * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ * 6. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ *    OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF 
+ *    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. 
+ *    IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY 
+ *    CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, 
+ *    TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE 
+ *    SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
 #include "vsr_global.h"
@@ -65,7 +61,7 @@
 
 #include "vsr_main.h"
 #include "vsr_controls.h"
-#include "vsr_settings.h"
+#include "vsr_config.h"
 #include "vsr_audio.h"
 #include "vsr_wifi.h"
 
@@ -159,7 +155,8 @@ int         vsrBusy    = 0;
 
 #define TCDS_GRACE_PERIOD 1000
 static bool usingTCDS   = false;
-static bool spdIsNonGPS = false;
+static bool spdIsGPS    = false;
+static bool spdIsRoR    = false;
 static bool TCDSended   = false;
 static int16_t tcdSpeed = -1;
 static int16_t prevTCDSpeed = -2;
@@ -195,7 +192,7 @@ static bool tcdFPO = false;
 static bool diNmOff = false;
 static bool nmOverruled = false;
 
-bool        bttfnTT = false;
+bool        bttfnTT = true;
 bool        ignTT = false;
 
 bool doPrepareTT = false;
@@ -237,10 +234,14 @@ int                  blockScan = 0;
 unsigned long        uploadSpinner = 0;
 unsigned long        lastSpinner = 0;
 
+static unsigned long pdsNow = 0;
+static int16_t       pdsSeg[3] = { 0 };
+
 // BTTF network
 #define BTTFN_VERSION              1
 #define BTTFN_SUP_MC            0x80
 #define BTTFN_SUP_ND            0x40
+#define BTTFN_SUP_DB            0x20
 #define BTTF_PACKET_SIZE          48
 #define BTTF_DEFAULT_LOCAL_PORT 1338
 #define BTTFN_POLL_INT          1100
@@ -270,6 +271,7 @@ unsigned long        lastSpinner = 0;
 #define BTTFN_NOT_VSR_CMD  12
 #define BTTFN_NOT_SPD      15
 #define BTTFN_NOT_INFO     16
+#define BTTFN_NOT_PDS      17
 #define BTTFN_NOT_DATA     128  // bit only, not value
 #define BTTFN_REMCMD_KEEPALIVE 101
 #define BTTFN_SSRC_NONE         0
@@ -285,6 +287,7 @@ unsigned long        lastSpinner = 0;
 #define BTTFN_TCDI1_OFF     0x0008
 #define BTTFN_TCDI1_NM      0x0010
 #define BTTFN_TCDI2_BUSY    0x0001
+uint32_t             (*t)(uint8_t *, uint32_t, uint32_t);
 static const uint8_t BTTFUDPHD[4] = { 'B', 'T', 'T', 'F' };
 static bool          useBTTFN = false;
 static WiFiUDP       bttfUDP;
@@ -373,6 +376,9 @@ static void ssStart();
 static void prepareTT();
 static void wakeup();
 
+static void play_dvolchg();
+static void waitAudioDone();
+
 #ifdef HAVE_TEMP
 static void myCustomDelay_Sens(unsigned long mydel);
 static void updateTemperature(bool force = false);
@@ -386,6 +392,7 @@ static bool bttfn_checkmc();
 static void BTTFNCheckPacket();
 static bool BTTFNSendRequest();
 static void BTTFNPreparePacketTemplate();
+static bool bttfn_trigger_tt();
 
 void main_boot()
 {
@@ -546,12 +553,15 @@ void main_setup()
     #ifdef VSR_DBG
     Serial.println("Probing for audio data on SD");
     #endif
-    if(check_allow_CPA()) {
+    if(check_NSPA()) {
         showWaitSequence();
         vsrBusy = 1;  // Force MP "off" state, if state happens to be sent
         if(prepare_install_sp()) {
+            int oldVol = aud_state.curVolume;
+            if(!oldVol) aud_state.curVolume = DEFAULT_VOLUME;
             play_file("/_installing.mp3", PA_ALLOWSD);
             waitAudioDone();
+            aud_state.curVolume = oldVol;
         }
         do_install_sp();
         // We never return here. The ESP is rebooted.
@@ -576,7 +586,7 @@ void main_setup()
     // Eval other options
     useNM = evalBool(settings.useNM);
     useFPO = evalBool(settings.useFPO);
-    bttfnTT = evalBool(settings.bttfnTT);
+    bttfnTT = true; //evalBool(settings.bttfnTT);
 
     tempUnit = evalBool(settings.tempUnit);
     #ifdef HAVE_TEMP
@@ -613,7 +623,7 @@ void main_setup()
         // Long press ignored when TCD is connected
     }
 
-    if(!haveAudioFiles) {
+    if(!haveSoundPack) {
         #ifdef VSR_DBG
         Serial.println("Current audio data not installed");
         #endif
@@ -777,7 +787,7 @@ void main_loop()
     // Eval flags set in handle_tcd_notification
     if(doPrepareTT) {
         doPrepareTT = false;
-        if(FPBUnitIsOn && !ignTT && !TTrunning) {
+        if(FPBUnitIsOn && !TTrunning) {
             prepareTT();
         }
     }
@@ -891,7 +901,7 @@ void main_loop()
                         if(TTFInt) {
                             if(playTTsounds) {
                                 play_file("/ttstart.mp3", PA_INTRMUS|PA_ALLOWSD, TT_V_LEV);
-                                append_file("/humm.wav", PA_LOOP|PA_WAV|PA_INTRMUS|PA_ALLOWSD, TT_V_LEV);
+                                append_file("/humm.wav", PA_LOOP|PA_WAV|PA_INTRMUS|PA_ALLOWSD|PA_DYNVOL, TT_V_LEV);
                             }
                             TTFInt = 0;
                         }
@@ -916,7 +926,7 @@ void main_loop()
                     if(TTFInt) {
                         if(playTTsounds) {
                             play_file("/ttstart.mp3", PA_INTRMUS|PA_ALLOWSD, TT_V_LEV);
-                            append_file("/humm.wav", PA_LOOP|PA_WAV|PA_INTRMUS|PA_ALLOWSD, TT_V_LEV);
+                            append_file("/humm.wav", PA_LOOP|PA_WAV|PA_INTRMUS|PA_ALLOWSD|PA_DYNVOL, TT_V_LEV);
                         }
                     }
 
@@ -1006,7 +1016,7 @@ void main_loop()
                         if(TTFInt) {
                             if(playTTsounds) {
                                 play_file("/ttstart.mp3", PA_INTRMUS|PA_ALLOWSD, TT_V_LEV);
-                                append_file("/humm.wav", PA_LOOP|PA_WAV|PA_INTRMUS|PA_ALLOWSD, TT_V_LEV);
+                                append_file("/humm.wav", PA_LOOP|PA_WAV|PA_INTRMUS|PA_ALLOWSD|PA_DYNVOL, TT_V_LEV);
                             }
                             TTFInt = 0;
                         }
@@ -1128,8 +1138,10 @@ void main_loop()
 
             // Wake up on RotEnc/Remote speed changes; on GPS only if old speed was <=0
             if(tcdSpeed != oldTCDSpeed) {
-                if(FPBUnitIsOn && (spdIsNonGPS || oldTCDSpeed <= 0) && tcdSpeed >= 0) {
-                    wakeup();
+                if(FPBUnitIsOn && tcdSpeed >= 0) {
+                    if((spdIsGPS && oldTCDSpeed <= 0) || spdIsRoR) {
+                        wakeup();
+                    }
                 }
                 oldTCDSpeed = tcdSpeed;
             }
@@ -1185,7 +1197,7 @@ void main_loop()
                                     usingTCDS = false;
                                     TCDSended = true;
                                     TCDSendedNow = now;
-                                    tcdsGracePeriod = spdIsNonGPS ? 0 : TCDS_GRACE_PERIOD;
+                                    tcdsGracePeriod = spdIsGPS ? TCDS_GRACE_PERIOD : 0;
                                     dispMode = LDM_TCDS;
                                 } else if(TCDSended) {
                                     dispMode = LDM_TCDS;
@@ -1348,6 +1360,8 @@ void main_loop()
             BTTFNstartPolling = millis();
             BTTFNstopGrowInt = false;
             BTTFNBootTO = true;
+            stop_seg(0); // Stop dialog segment
+            pdsNow = 0;
         }
     }
 
@@ -1365,6 +1379,21 @@ void main_loop()
         } else if(udispchgnow && (now - udispchgnow > 10000)) {
             udispchgnow = 0;
             saveUDispMode();
+        }
+    }
+
+    if(pdsNow) {
+        pdsNow = 0;
+        if(!TTrunning && FPBUnitIsOn) {
+            ssEnd();
+            if(!pdsSeg[0]) {
+                stop_seg(pdsSeg[1]);
+            } else {
+                uint32_t f = (pdsSeg[0] & 0x0100) ? PA_LOOP : 0;
+                float   vf = (float)((uint16_t)pdsSeg[0] >> 9) / 100.0f;
+                pdsSeg[0] &= 0x00ff;
+                play_file((const char *)pdsSeg, f|PA_DCSEGS|PA_DIAGVOL|PA_INTRMUS, vf);
+            }
         }
     }
 }
@@ -1387,41 +1416,6 @@ void flushDelayedSave()
         udispchgnow = 0;
         saveUDispMode();
     }
-}
-
-static void chgVolume(int d)
-{
-    char buf[8];
-
-    int nv = aud_state.curVolume + d;
-
-    if(nv < 0 || nv > VOL_LEVELS - 1) {
-        nv = aud_state.curVolume;
-    }
-
-    sprintf(buf, "%3d", nv);
-    displaySysMsg(buf, 1000);
-
-    if(aud_state.curVolume != nv) {
-        aud_state.curVolume = nv;
-
-        #ifdef HAVE_MQTT
-        mp_sendStatus();
-        #endif
-    
-        volchgnow = millisNonZero();
-        storeCurVolume();
-    }
-}
-
-void increaseVolume()
-{
-    chgVolume(1);
-}
-
-void decreaseVolume()
-{
-    chgVolume(-1);
 }
 
 /*
@@ -1478,8 +1472,8 @@ void timeTravel(bool TCDtriggered, uint16_t P0Dur, uint16_t P1Dur)
             TTFDelay = 0;
         }
         TTFInt = 1;
-        
-    } else {              
+
+    } else {
         // button/IR/MQTT-cmd triggered TT (stand-alone)
         TTFDelay = P0_DUR - 600;
         TTFInt = 1;
@@ -1491,10 +1485,19 @@ void timeTravel(bool TCDtriggered, uint16_t P0Dur, uint16_t P1Dur)
     #endif
 }
 
+void global_timetravel()
+{
+    if(TTrunning) return;
+    
+    if(!bttfnTT || !bttfn_trigger_tt()) {
+        timeTravel(false);
+    }
+}
+
 static void play_startup()
 {
     int i = 0, j = 0;
-    const int8_t intro[11][4] = {
+    static const int8_t intro[11][4] = {
         {  1,  0, 0, 0 },
         { 32,  1, 0, 0 },
         { 32, 32, 1, 0 },
@@ -1507,6 +1510,9 @@ static void play_startup()
         {  6,  0, 0, 0 },
         {  0,  0, 0, 0 }
     };
+
+    if(!evalBool(settings.playStartup))
+        return;
 
     blockScan++;
     vsrBusy++;
@@ -1712,25 +1718,31 @@ void showNumber(int num)
 
 static void prepareTT()
 {
-    ssEnd();
-
     // Clear here since this is called from two
     // places, no need to execute this twice
     doPrepareTT = false;
+    
+    // Stop dialog segment
+    stop_seg(0);
+
+    // Even if we are supposed to ignore BTTFN-time travels,
+    // we can at least show our face, no?
+    //if(!ignTT) {   
+        ssEnd();
+    //}
 }
 
 // Wakeup: Sent by TCD upon entering dest date,
 // return from tt, triggering delayed tt via ETT
-// For audio-visually synchronized behavior
-// Also called when RotEnc speed is changed
+// Also called when GPS/RotEnc/Remote speed is changed
 static void wakeup()
 {
-    // End screen saver
-    ssEnd();
-
     // Clear here since this is called from two
     // places, no need to execute this twice
     doWakeup = false;
+    
+    // End screen saver
+    ssEnd();
 }
 
 static void setTTOUT(uint8_t stat)
@@ -1847,34 +1859,37 @@ static void execute_remote_command()
             
         }
         
-    } else if (command < 1000) {                      // 8xxx
+    } else if (command < 1000) {                  // 8xxx
 
         if(command >= 300 && command <= 399) {
 
-            command -= 300;                       // 8300-8320/8399: Set fixed volume level / enable knob
-            if(command == 99) {
-                // nada
-            } else if(command <= VOL_LEVELS - 1) {
+            command -= 300;                       // 8300-8320: Set volume level / enable knob
+            if(command <= VOL_LEVELS - 1) {
                 if(aud_state.curVolume != command) {
                     aud_state.curVolume = command;
-                    volchgnow = millisNonZero();
-                    storeCurVolume();
-                    #ifdef HAVE_MQTT
-                    mp_sendStatus();
-                    #endif
+                    volWasChanged();
                 }
+                play_volchg();
             }
+
+        } else if(command >= 800 && command <= (800 + VOL_LEVELS - 1)) {
+
+            command -= 800;                       // 8800-8820: Set dialog volume level
+            if(dialogVol != command) {
+                dialogVol = command;
+                volWasChanged(false);
+            }
+            if(dialogVol > 0) play_dvolchg();
 
         } else if(command >= 400 && command <= 415) {
 
             command -= 400;                       // 8400-8415: Set brightness
-            if(!TTrunning) {
-                ssEnd();
-                vsrdisplay.setBrightness(command);
-                brichgnow = millisNonZero();
-                storeBrightness();
-                updateConfigPortalBriValues();
-            }
+
+            ssEnd();
+            vsrdisplay.setBrightness(command);
+            brichgnow = millisNonZero();
+            storeBrightness();
+            updateConfigPortalBriValues();
 
         } else if(command >= 501 && command <= 509) {
 
@@ -1909,12 +1924,11 @@ static void execute_remote_command()
             }
         }
 
-    } else if(command < 10000) {                  // 1000-9999 MQTT commands
+    } else if(command < 10000) {                  // 1000-9999 MQTT/DB commands
 
         // All below only when we're ON
         // Commands allowed while off must be handled in mqttCallback()
 
-        #ifdef HAVE_MQTT
         if(!injected) {
 
             command -= 1000;
@@ -1925,37 +1939,44 @@ static void execute_remote_command()
                 ssEnd();
                 timeTravel(false);    
                 break;
-            case 7:    
+            case 6:    
                 mp_play();
                 break;
-            case 8:
+            case 7:
                 mp_stop();
                 break;
-            case 9:
+            case 8:
                 mp_next(mpActive);
                 break;
-            case 10:
+            case 9:
                 mp_prev(mpActive);
                 break;
-            case 13:
+            case 12:
                 stop_key();
                 break;
-            case 15:
-                increaseVolume();
+            case 17:
+                #ifdef HAVE_MQTT
+                mp_sendStatus(1);
+                #endif
                 break;
-            case 16:
-                decreaseVolume();
+            case 8999:
+                ssEnd();
+                global_timetravel();
                 break;
             }
 
         }
-        #endif
         
     } else {
-      
+
+        bool temp = true;
+        
         switch(command) {
-        case 53281:                               // 8053281: Toggle "update available" signal at boot
-            showUpdAvail = !showUpdAvail;
+        case 53280:                               // 8053280: Disable "update available" signal at boot
+            temp = false;
+            // fall through
+        case 53281:                               // 8053281: Enable "update available" signal at boot
+            showUpdAvail = temp;
             saveUpdAvail();
             updateConfigPortalUpdValues();
             break;
@@ -2054,7 +2075,65 @@ static bool switchMusicFolder(uint8_t nmf, bool isSetup)
     return waitShown;
 }
 
-void waitAudioDone()
+void volWasChanged(bool actualVol)
+{
+    volchgnow = millisNonZero();
+    storeCurVolume();
+    #ifdef HAVE_MQTT
+    if(actualVol) mp_sendStatus();
+    #endif
+}
+
+void play_volchg()
+{
+    if(mpActive)
+        return;
+    if(!audioFreeExpVolChg())
+        return;
+    play_volchg_sound();
+}
+
+static void play_dvolchg()
+{
+    const int16_t segs[2] = { 1, 30 };
+
+    mp_stop(true);
+    stopAudio();
+                
+    play_file((const char *)segs, PA_DCSEGS|PA_DIAGVOL|PA_VOLCHG);
+}
+
+static void chgVolume(int d)
+{
+    char buf[8];
+
+    int nv = aud_state.curVolume + d;
+
+    if(nv < 0 || nv > VOL_LEVELS - 1) {
+        nv = aud_state.curVolume;
+    }
+
+    sprintf(buf, "%3d", nv);
+    displaySysMsg(buf, 1000);
+
+    if(aud_state.curVolume != nv) {
+        aud_state.curVolume = nv;
+        volWasChanged();
+    }
+    if(nv) play_volchg();
+}
+
+void increaseVolume()
+{
+    chgVolume(1);
+}
+
+void decreaseVolume()
+{
+    chgVolume(-1);
+}
+
+static void waitAudioDone()
 {
     int timeout = 400;
 
@@ -2158,13 +2237,18 @@ static bool check_packet(uint8_t *buf)
     return (buf[BTTF_PACKET_SIZE - 1] == a);
 }
 
-void addCmdQueue(uint32_t command)
+bool addCmdQueue(uint32_t command)
 {
-    if(!command) return;
+    if(!command) return false;
+
+    if(commandQueue[iCmdIdx])
+        return false;
 
     commandQueue[iCmdIdx] = command;
     iCmdIdx++;
     iCmdIdx &= 0x0f;
+
+    return true;
 }
 
 static void bttfn_eval_response(uint8_t *buf, bool checkCaps)
@@ -2183,7 +2267,15 @@ static void bttfn_eval_response(uint8_t *buf, bool checkCaps)
     if(buf[5] & 0x02) {
         tcdSpeed = (int16_t)(buf[18] | (buf[19] << 8));
         if(tcdSpeed > 88) tcdSpeed = 88;
-        spdIsNonGPS = !!(buf[26] & (0x80|0x20));    // Speed is from RotEnc or Remote
+        if(!(spdIsRoR = !!(buf[26] & (0x80|0x20)))) {    // Speed is from RotEnc or Remote
+            if((buf[31] & 0x80) && (buf[32] & 0x02)) {
+                spdIsGPS = !!(buf[34] & 0x01);
+            } else {
+                spdIsGPS = true;
+            }
+        } else {
+            spdIsGPS = false;
+        }
     }
 
     if(buf[5] & 0x04) {
@@ -2252,19 +2344,24 @@ static void handle_tcd_notification(uint8_t *buf)
     case BTTFN_NOT_SPD:
         seqCnt = GET32(buf, 12);
         if(seqCnt > bttfnTCDSeqCnt || seqCnt == 1) {
+            spdIsGPS = spdIsRoR =  false;
             switch(buf[8] | (buf[9] << 8)) {
             case BTTFN_SSRC_GPS:
-                spdIsNonGPS = false;
+                spdIsGPS = true;
+                break;
+            case BTTFN_SSRC_ROTENC:
+            case BTTFN_SSRC_REM:
+                spdIsRoR = true;
                 break;
             case BTTFN_SSRC_P1:
                 // If packets come out-of-order, we might
                 // get this one before TTrunning, and we
                 // don't want a switch to usingTCDS only 
                 // because of P1 speed
-                if(!TTrunning) return;
+                if(!TTrunning && !TTrunningIOonly) return;
                 // fall through
             default:
-                spdIsNonGPS = true;
+                break;
             }
             tcdSpeed = (int16_t)(buf[6] | (buf[7] << 8));
             if(tcdSpeed > 88) tcdSpeed = 88;
@@ -2295,6 +2392,9 @@ static void handle_tcd_notification(uint8_t *buf)
             networkReentry = networkAbort = false;
             networkLead = buf[6] | (buf[7] << 8);
             networkP1 = buf[8] | (buf[9] << 8);
+            Serial.printf("TT received %d %d\n", networkLead, networkP1);
+        } else {
+            Serial.printf("%d %d %d %d\n", TCDbyWire, TTrunning, TTrunningIOonly, vsrBusy);
         }
         break;
     case BTTFN_NOT_REENTRY:
@@ -2333,6 +2433,12 @@ static void handle_tcd_notification(uint8_t *buf)
             }
             tcdIsBusy = !!(tcdi2 & BTTFN_TCDI2_BUSY);
         }
+        break;
+    case BTTFN_NOT_PDS:
+        pdsNow = millisNonZero();
+        pdsSeg[0] = (int16_t)((buf[7] << 8) | buf[6]);
+        pdsSeg[1] = (int16_t)((buf[9] << 8) | buf[8]);
+        pdsSeg[2] = (int16_t)((buf[11] << 8) | buf[10]);
         break;
     }
 }
@@ -2452,6 +2558,8 @@ static void BTTFNCheckPacket()
 
 static void BTTFNPreparePacketTemplate()
 {
+    uint8_t dcvers = 0;
+
     memset(BTTFUDPTBuf, 0, BTTF_PACKET_SIZE);
 
     // ID
@@ -2464,8 +2572,9 @@ static void BTTFNPreparePacketTemplate()
 
     BTTFUDPTBuf[10+13] = BTTFN_TYPE_VSR;
 
-    // Version, MC-marker, ND-marker
-    BTTFUDPTBuf[4] = BTTFN_VERSION | BTTFN_SUP_MC | BTTFN_SUP_ND;
+    // Version, MC-marker, ND-marker, DC-marker
+    BTTFUDPTBuf[4] = BTTFN_VERSION | BTTFN_SUP_MC | BTTFN_SUP_ND | BTTFN_SUP_DB;
+    BTTFUDPTBuf[39] = checkDC();
 }
 
 static void BTTFNPreparePacket()
@@ -2569,7 +2678,7 @@ static bool bttfn_connected()
     return true;
 }
 
-bool bttfn_trigger_tt()
+static bool bttfn_trigger_tt()
 {
     if(!bttfn_connected())
         return false;

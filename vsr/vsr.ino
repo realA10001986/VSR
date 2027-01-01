@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Voltage Systems Regulator
- * (C) 2024-2026 Thomas Winischhofer (A10001986)
+ * (C) 2024-2027 Thomas Winischhofer (A10001986)
  * https://github.com/realA10001986/VSR
  * https://vsr.out-a-ti.me
  * This code was written without the use of artificial intelligence.
@@ -9,46 +9,42 @@
  * -------------------------------------------------------------------
  * License: Modified MIT NON-AI
  * 
- * Permission is hereby granted, free of charge, to any person 
- * obtaining a copy of this software and associated documentation 
- * files (the "Software"), to deal in the Software without restriction, 
- * including without limitation the rights to use, copy, modify, 
- * merge, publish, distribute, sublicense, and/or sell copies of the 
- * Software, and to permit persons to whom the Software is furnished to 
- * do so, subject to the following conditions:
+ * Permission is hereby granted, free of charge, to any person or entity
+ * obtaining copy of this software and associated documentation files 
+ * (the "Software"), to deal in the Software without restriction, including 
+ * without limitation the rights to use, copy, modify, merge, publish, 
+ * distribute, sublicense, and/or sell copies of the Software, and to 
+ * permit persons to whom the Software is furnished to do so, subject to 
+ * the following conditions:
  *
- * The above copyright notice and this permission notice shall be 
- * included in all copies or substantial portions of the Software.
+ * 1. The above copyright notice and this permission notice in its entirety 
+ *    shall be included in all copies or substantial portions of the Software.
+ *
+ * 2. Links inside the Software pointing to the original source must not be
+ *    changed or removed.
+ *
+ * 3. The Software and any modifications made to it may not be used for the
+ *    purpose of training or improving machine learning algorithms, including
+ *    but not limited to artificial intelligence, natural language processing, 
+ *    or data mining. This condition applies to any derivatives, modifications, 
+ *    or updates based on the Software code. Any usage of the Software in an 
+ *    AI-training dataset is considered a breach of this License.
+ *
+ * 4. The Software may not be included in any dataset used for training or
+ *    improving machine learning algorithms, including but not limited to 
+ *    artificial intelligence, natural language processing, or data mining.
+ *
+ * 5. Any person or organization found to be in violation of these restrictions
+ *    will be subject to legal action and may be held liable for any damages
+ *    resulting from such use.
  * 
- * Links inside the Software pointing to the original source must not 
- * be changed or removed.
- *
- * In addition, the following restrictions apply:
- * 
- * 1. The Software and any modifications made to it may not be used 
- * for the purpose of training or improving machine learning algorithms, 
- * including but not limited to artificial intelligence, natural 
- * language processing, or data mining. This condition applies to any 
- * derivatives, modifications, or updates based on the Software code. 
- * Any usage of the Software in an AI-training dataset is considered a 
- * breach of this License.
- *
- * 2. The Software may not be included in any dataset used for 
- * training or improving machine learning algorithms, including but 
- * not limited to artificial intelligence, natural language processing, 
- * or data mining.
- *
- * 3. Any person or organization found to be in violation of these 
- * restrictions will be subject to legal action and may be held liable 
- * for any damages resulting from such use.
- *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, 
- * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF 
- * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. 
- * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY 
- * CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, 
- * TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE 
- * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ * 6. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ *    OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF 
+ *    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. 
+ *    IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY 
+ *    CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, 
+ *    TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE 
+ *    SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
 /*
@@ -102,31 +98,35 @@
  *
  * - Download the complete firmware source code:
  *   https://github.com/realA10001986/VSR/archive/refs/heads/master.zip
- *   Extract this file somewhere. Enter the "vsr-A10001986" folder and 
- *   double-click on "vsr-A10001986.ino". This opens the firmware in the
- *   Arduino IDE.
+ *   Extract this file somewhere. Enter the "vsr" folder and double-click
+ *   "vsr.ino". This opens the firmware in the Arduino IDE.
  *
- * - Go to "Sketch" -> "Upload" to compile and upload the firmware to your ESP32 board.
+ * - Click "Sketch" -> "Upload" to compile and upload the firmware to your prop.
  *
- * - Install the sound-pack: 
+ * - Install the sound-pack (SD card required; 32GB max, FAT32 formatted): 
  *   Method 1:
- *   - Go to Config Portal, click "Update & Upload" and upload the sound-pack (VSRA.bin,
- *     extracted from install/sound-pack-vrXX.zip) through the bottom file selector.
- *     A FAT32 (not ExFAT!) formatted SD card must be present in the slot during this 
- *     operation.
+ *   - Go to the Web Portal, click "Update & Upload" and upload the sound-pack 
+ *     (VSRA-VRxx.bin) through the top file selector.
  *   Method 2:
- *   - Copy VSRA.bin to the top folder of a FAT32 (not ExFAT!) formatted SD card (max 
- *     32GB) and put this card into the slot while the VSR is powered down. 
+ *   - Copy VSRA-VRxx.bin to the top folder of the SD card, rename it to "VSRA.bin" and 
+ *     put this card into the slot while the VSR is powered down. 
  *   - Now power-up. The sound-pack will now be installed. When finished, the VSR will 
  *     reboot.
  */
 
 /*  Changelog
  *
+ *  2027/01/01 (A10001986) [2.01]
+ *    - The Config Portal is now called Web Portal.
+ *    - Add Dash Board: New way to remote-control the VSR through the Web Portal.
+ *    - The startup animation is now optional.
+ *    - Add support for Dialogs (TCD 4.01). Dialog volume can be adjusted through TCD
+ *      keypad commands 8800-8820.
+ *    - More robust WiFi connect process when all props are powered on at the same 
+ *      time and in case of DHCP timeouts.
+ *    - Future firmware updates can be done through SD card, without WiFi
+ *    * Requirements; Version 2.00 must be installed first. SD card (permanently).
  *  2026/10/19 (A10001986) [2.00]
- *    *********************************************************************************
- *    ** If updating from below 1.30, please see boxed note at version 1.31 below    **
- *    *********************************************************************************
  *    - Re-arrange WiFi Configuration page for a better user experience
  *    - BTTFN: "Hostname of TCD" now defaults to "timecircuits" instead of being empty.
  *      As a result, a factory-fresh VSR now connects to a TCD in the network without
@@ -144,6 +144,7 @@
  *      Future sound-pack uploads, if any, are done through the top file selector, and
  *      no longer through the bottom one. The bottom one is for custom mp3 file upload
  *      only.
+ *    * If updating from <1.30, some settings will be reset to defaults.
  *  2026/09/20 (A10001986) [1.36]
  *    *********************************************************************************
  *    ** If updating from below 1.30, please see boxed note at version 1.31 below    **
@@ -182,7 +183,7 @@
  *    - MQTT: Add "VOLUME_UP"/"VOLUME_DOWN"/"VOLUME_SET_xxx" commands
  *    - MQTT: Add publishing Music Player status to bttf/vsr/mpstatus
  *    - MQTT: Don't queue and instead ignore (most) commands while fake-off or busy
- *    - Music Player: Pre-scan folders and display status in Config Portal
+ *    - Music Player: Pre-scan folders and display status in Web Portal
  *    - Music Player: Use new sorting algorithm as the old one caused a crash on a 
  *      large number of already sorted files (due to excessive recursion).
  *  2026/04/27 (A10001986) [1.32]
@@ -212,7 +213,7 @@
  *      if multiple APs with identical SSID are available.
  *    - MQTT: Disable if server can't be resolved
  *    - WiFi: Do not power down AP long as a client is connected
- *    - Brush up Config Portal a bit
+ *    - Brush up Web Portal a bit
  *    - Code optimizations and fixes
  *  2026/02/16 (A10001986) [1.30]
  *    - New file format for secondary and IP settings. This version of the firmware 
@@ -241,7 +242,7 @@
 #include "vsrdisplay.h"
 #include "vsr_audio.h"
 #include "vsr_controls.h"
-#include "vsr_settings.h"
+#include "vsr_config.h"
 #include "vsr_main.h"
 #include "vsr_wifi.h"
 
@@ -256,7 +257,7 @@ void setup()
     Wire.begin(-1, -1, 400000);
 
     main_boot();
-    settings_setup();
+    read_boot_config();
     main_boot2();
     wifi_setup();
     audio_setup();
