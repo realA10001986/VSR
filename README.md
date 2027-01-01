@@ -15,7 +15,7 @@ Features include
 - various display modes, selectable by buttons: Pushwheel values, temperature (from directly connected sensor or from [CircuitSetup](https://circuitsetup.us) [Time Circuits Display](https://tcd.out-a-ti.me)) or speed (from a [Time Circuits Display](https://tcd.out-a-ti.me))
 - [Time Travel](#time-travel) sequence, triggered by button, [Time Circuits Display](https://tcd.out-a-ti.me) or via [Home Assistant](#home-assistant--mqtt)
 - [Music player](#the-music-player): Play mp3 files located on an SD card, controlled by buttons, [Time Circuits Display](https://tcd.out-a-ti.me) or HomeAssistant
-- advanced network-accessible [Web Portal](#the-web-portal) for <!--remote control and-->setup (http://vsr.local)
+- advanced network-accessible [Web Portal](#the-web-portal) for remote control and setup (http://vsr.local)
 - [wireless communication](#bttf-network-bttfn) with [Time Circuits Display](https://tcd.out-a-ti.me); used for synchronized time travels, alarm, night mode, fake power, temperature display and remote control through keypad
 - [Home Assistant](#home-assistant--mqtt) (MQTT) support
 - built-in OTA installer for firmware updates and audio files
@@ -24,24 +24,11 @@ For information on updating the firmware of your VSR, see [here](#firmware-insta
 
 #### What's new in version 2.01?
 
-Version 2.01 will be released in the first week of January 2027. Installing 2.00 in the meantime is recommended to simplify the update process to 2.01.
-<!--
 - A new feature of the Web Portal named "[Dash Board](#the-dash-board)" for remote controlling the VSR is introduced.
 - Support for TCD "Dialogs" was added.
 - The startup animation is now optional.
 - More robost WiFi connect process when all props are powered on at the same time and in case of DHCP timeouts.
 - Future firmware updates can be done through SD card, without WiFi.
--->
-
-#### What's new in 2.00
-
-- Re-arrange WiFi Configuration page for a better user experience
-- BTTFN: "Hostname of TCD" now defaults to "timecircuits" instead of being empty. As a result, a factory-fresh VSR now connects to a TCD in the network without any user configuration changes.
-- Deleting static IP data or temporarily clearing the VSR-AP password now requires holding button ```10``` during (real) power-on and, while still holding ```10```, pressing ```9``` exactly twice. The old procedure (holding 4C in Admin button mode) no longer applies.
-- Holding button ```10``` during (real)power-on and, while still holding ```10```, pressing ```4C``` exactly five times within 10 seconds resets all settings to factory defaults.
-- New sound-pack (VR05)
-- Sound-pack uploads are done through the top file selector, and no longer through the bottom one. The bottom one is for custom mp3 file upload only.
-- **Future firmware updates may only consist of one single file instead of "main firmware" plus "sound-pack". Firmware updates will require an SD card. In order to update to versions beyond 2.00, version 2.00 must be installed first.**
 
 ## Initial Setup
 
@@ -55,13 +42,11 @@ The second step is to establish access to the VSR's configuration website ("Web 
 - Connect your computer or handheld device to the WiFi network "VSR-AP".
 - Navigate your browser to http://vsr.local or http://192.168.4.1 to enter the Web Portal.
 
-<!--
 #### Firmware Update
 
 If your factory-fresh VSR came without an SD card, the next step is to update the VSR's firmware. This step is required because the firmware contains audio data that does not fit entirely into the VSR's built-in flash memory and needs to be installed on the SD card.
 
 The firmware update process is straight forward and only consists of uploading a file through the Web Portal. Please see [here](#firmware-installation--firmware-update) for instructions.
--->
 
 ### Connecting to a WiFi network
 
@@ -124,7 +109,7 @@ After completing WiFi setup, your VSR is ready for use; you can also continue co
 
 ## The Web Portal
 
-The "Web Portal" is the VSR's configuration web site. <!-- It features a Dash Board for remote control and provides pages to configure your VSR. -->
+The "Web Portal" is the VSR's configuration web site. It features a Dash Board for remote control and provides pages to configure your VSR.
 
 | ![The Web Portal](img/cpm.png) |
 |:--:| 
@@ -374,7 +359,6 @@ See [here](#music-player-mode) and [here](#tcd-remote-command-reference) for a l
 
 While the music player is playing music, other sound effects are disabled/muted. Initiating a time travel stops the music player. The TCD-triggered alarm will, if so configured, sound and stop the music player.
 
-<!--
 ## The Dash Board
 
 The Dash Board is a page on the Web Portal that allows controlling many of the VSRs features, such as triggering a Time Travel, selecting the display mode, controlling the music player, and more. 
@@ -386,7 +370,6 @@ The Dash Board is a page on the Web Portal that allows controlling many of the V
 Remarks:
 - A red "X" after clicking a button means a feature is unavailable at the time or the action failed.
 - If you see a padlock and a "reload" symbol, the Dash Board is locked and you need to reload the page in order to unlock it. 
--->
 
 ## Connecting a Time Circuits Display
 
@@ -519,12 +502,10 @@ Afterwards, the VSR and the TCD can communicate wirelessly and
      <td align="left">Display current IP address</td>
      <td align="left"><code>8090</code></td>
     </tr>
-  <!--
    <tr>
      <td align="left">Select volume for <a href="dialogs">Dialogs</a></td>
      <td align="left"><code>8800</code> - <code>8820</code></td>
     </tr>
-  -->
      <tr>
      <td align="left">Disable <a href="#car-setup">Car mode</a><sup>1</sup></td>
      <td align="left"><code>8990</code></td>
@@ -685,14 +666,12 @@ To update the firmware of your VSR
 - select the downloaded firmware file in the _top_ file selector, and
 - click on *Update*.
 
-<!--
 <details>
 <summary>Firmware update without WiFi</summary>
 You can also update the firmware of your VSR without using WiFi, by means of an SD card. <i>Your VSR must be running firmware 2.01 or later for this procedure.</i><br>
 - Copy the firmware file to the SD card and rename it to <b>vsrfw.bin</b>,<br>
 - put the card in the slot and power up.<br>
 </details>
--->
 
 <details>
 <summary>Installing on a fresh ESP32...</summary>
@@ -717,12 +696,11 @@ Since any configured WiFi connection is deleted as well, the VSR will reboot in 
 
 ### Main page
 
-##### &#9193; WiFi Configuration
-<!--
 ##### &#9193; Dash Board
 
 This enters the [Dash Board](#the-dash-board).
--->
+
+##### &#9193; WiFi Configuration
 
 This leads to the [WiFi configuration page](#wifi-configuration)
 
@@ -915,7 +893,7 @@ If this is checked, the VSR ignores network-wide (BTTFN, MQTT) time travels. Aft
 
 #### <ins>Settings for wired connections</ins>
 
-##### &#9193; TCD connected by wire
+##### &#9193; TCD is connected to VSR by wire
 
 Check this if you have a Time Circuits Display connected to your VSR by wire. Note that a wired connection only allows for synchronized time travel sequences, no other communication takes place.
 
