@@ -7,7 +7,7 @@
 #define wm_local_h
 
 #define DEVNAME "VSR"
-#define WEBFORMID "V"
+#define WEBFORMID 'V'
 
 #define WM_MDNS
 
@@ -24,6 +24,8 @@
 
 #define WM_FWPROT "VSR"
 #define WM_FWPROTSP "VSRA"
+
+#define WM_DASH
 
 //#define _A10001986_DBG
 //#define _A10001986_V_DBG
