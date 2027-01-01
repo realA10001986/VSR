@@ -503,7 +503,7 @@ Afterwards, the VSR and the TCD can communicate wirelessly and
      <td align="left"><code>8090</code></td>
     </tr>
    <tr>
-     <td align="left">Select volume for <a href="dialogs">Dialogs</a></td>
+     <td align="left">Select volume for Dialogs</td>
      <td align="left"><code>8800</code> - <code>8820</code></td>
     </tr>
      <tr>
