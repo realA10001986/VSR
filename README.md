@@ -688,9 +688,9 @@ To update the firmware of your VSR
 <!--
 <details>
 <summary>Firmware update without WiFi</summary>
-You can also update the firmware of your VSR without using WiFi, by means of an SD card. <i>Your VSR must be running firmware 2.01 or later for this procedure.</i>
-- Copy the firmware file to the SD card and rename it to __vsrfw.bin__,
-- put the card in the slot and power up.
+You can also update the firmware of your VSR without using WiFi, by means of an SD card. <i>Your VSR must be running firmware 2.01 or later for this procedure.</i><br>
+- Copy the firmware file to the SD card and rename it to <b>vsrfw.bin</b>,<br>
+- put the card in the slot and power up.<br>
 </details>
 -->
 
